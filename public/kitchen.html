@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+  <meta charset="UTF-8">
+  <title>Kitchen</title>
+
+  <style>
+    body { font-family: Arial; background: #111; color: white; padding: 20px; }
+    .order { background: #222; padding: 15px; border-radius: 10px; margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+
+<h1>🔥 Kitchen Orders</h1>
+<div id="orders"></div>
+
+
+<script src="/socket.io/socket.io.js"></script>
+<script>
+  const socket = io();
+  const ordersDiv = document.getElementById("orders");
+
+  socket.on("orderToKitchen", data => {
+    const div = document.createElement("div");
+    div.className = "order";
+
+    div.innerHTML = `
+      <h3>Table ${data.table}</h3>
+      <ul>
+        ${data.items.map(i => `<li>${i.qty} × ${i.item}</li>`).join("")}
+      </ul>
+    `;
+
+    ordersDiv.prepend(div);
+  });
+</script>
+
+</body>
+</html>
